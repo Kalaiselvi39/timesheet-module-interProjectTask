@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model timesheet_punch {
+  punch_id      BigInt    @id @default(autoincrement())
+  emp_id        String
+  punch_date    DateTime  @db.Date
+  punch_in      DateTime  @db.Timestamptz(6)
+  punch_out     DateTime? @db.Timestamptz(6)
+  session_hours Decimal?  @db.Decimal(6, 2)
+  auto_closed   Boolean   @default(false)
+  created_on    DateTime  @default(now())
+  updated_on    DateTime  @updatedAt
+  status        String    @default("Active") @db.VarChar(20)
+  description   String?   @db.VarChar(255)
+  task_id       String?
+}
+
+model workedhours {
+  entry_id     BigInt    @id(map: "timesheet_pkey") @default(autoincrement())
+  emp_id       String    @db.VarChar(50)
+  date         DateTime  @db.Date
+  worked_hours Decimal?  @db.Decimal(8, 2)
+  created_on   DateTime? @default(now()) @db.Timestamptz(6)
+  updated_on   DateTime? @default(now()) @db.Timestamptz(6)
+
+  @@unique([emp_id, date], map: "timesheet_emp_id_date_key")
+}
+
+model report_summary {
+  summary_id          BigInt   @id @default(autoincrement())
+  month               String   @db.VarChar(20)
+  emp_id              String   @db.VarChar(50)
+  monthly_worked_days Int
+  total_hours         Decimal  @db.Decimal(10, 2)
+  generated_on        DateTime @default(now()) @db.Timestamptz(6)
+
+  @@unique([month, emp_id], map: "uq_report_month_emp")
+  @@index([month], map: "idx_report_month")
+  @@map("report_summary")
+}
