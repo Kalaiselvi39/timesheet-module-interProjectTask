@@ -3,7 +3,7 @@ import { adminFilterReport } from "../controllers/adminReportController.js";
 
 const router = Router();
 
-// JSON + PDF (same data, different output)
+// JSON + PDF 
 router.get("/timesheets/filter", adminFilterReport);
 router.get("/timesheets/filter/pdf", adminFilterReport);
 

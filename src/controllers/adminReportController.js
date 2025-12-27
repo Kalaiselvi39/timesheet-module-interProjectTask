@@ -17,7 +17,6 @@ const adminFilterReport = async (req, res) => {
       return res.status(404).json({ message: "No timesheet data found" });
     }
 
-    /* ---------- PDF ENDPOINT ---------- */
     if (req.path.includes("/pdf")) {
       return generateTimesheetPDF(
         rows,
@@ -38,7 +37,6 @@ const adminFilterReport = async (req, res) => {
       );
     }
 
-    /* ---------- JSON ENDPOINT ---------- */
     const safeRows = serializeBigInt(rows);
 
     res.status(200).json({

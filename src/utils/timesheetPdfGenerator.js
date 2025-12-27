@@ -1,7 +1,5 @@
 import PDFDocument from "pdfkit";
 
-/* ---------------- FORMAT HELPERS ---------------- */
-
 const formatDate = d =>
   d ? new Date(d).toISOString().slice(0, 10) : "-";
 
@@ -13,8 +11,6 @@ const safeNumber = n =>
 
 const safeText = t =>
   t && String(t).trim() ? String(t) : "-";
-
-/* ---------------- PDF GENERATOR ---------------- */
 
 const generateTimesheetPDF = (
   rows,
@@ -38,14 +34,12 @@ const generateTimesheetPDF = (
 
   doc.pipe(res);
 
-  /* ---------- TITLE ---------- */
   doc
     .font("Helvetica-Bold")
     .fontSize(18)
     .text(options.title, { align: "center" })
     .moveDown(1);
 
-  /* ---------- HEADER INFO ---------- */
   doc.fontSize(11).font("Helvetica");
 
   Object.entries(header).forEach(([key, value]) => {
@@ -53,8 +47,6 @@ const generateTimesheetPDF = (
   });
 
   doc.moveDown(1);
-
-  /* ---------- TABLE CONFIG ---------- */
 
   const startX = 40;
   let x = startX;
@@ -73,8 +65,6 @@ const generateTimesheetPDF = (
       : []),
   ];
 
-  /* ---------- TABLE HEADER ---------- */
-
   doc.font("Helvetica-Bold").fontSize(10);
 
   columns.forEach(col => {
@@ -87,8 +77,6 @@ const generateTimesheetPDF = (
 
   y += 6;
   doc.font("Helvetica").fontSize(10);
-
-  /* ---------- TABLE ROWS ---------- */
 
   rows.forEach(row => {
     x = startX;
@@ -124,8 +112,6 @@ const generateTimesheetPDF = (
       y = 50;
     }
   });
-
-  /* ---------- FOOTER ---------- */
 
   doc
     .fontSize(9)

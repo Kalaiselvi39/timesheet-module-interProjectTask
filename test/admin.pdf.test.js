@@ -1,5 +1,5 @@
-import "./setup.js"; // previously require("./setup")
-import app from "../src/app.js"; // previously require("../src/app")
+import "./setup.js"; 
+import app from "../src/app.js"; 
 import chai from "chai";
 import chaiHttp from "chai-http";
 

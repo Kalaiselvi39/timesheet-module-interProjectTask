@@ -1,10 +1,6 @@
 import cron from "node-cron";
 import prisma from "./database.js";
 
-/**
- * Auto Punch-Out Cron
- * Runs every day at 11:30 PM
- */
 cron.schedule("30 23 * * *", async () => {
   try {
     console.log("⏰ Auto punch-out cron started (11:30 PM)");
@@ -22,11 +18,10 @@ cron.schedule("30 23 * * *", async () => {
     let closedCount = 0;
 
     for (const punch of activePunches) {
-      // 🔥 Set punch_out to SAME DAY 11:30 PM
+     
       const autoOutTime = new Date(punch.punch_in);
       autoOutTime.setHours(23, 30, 0, 0);
 
-      // Safety: avoid negative session hours
       let sessionHours = 0;
       if (autoOutTime > punch.punch_in) {
         sessionHours =
@@ -38,8 +33,8 @@ cron.schedule("30 23 * * *", async () => {
         where: { punch_id: punch.punch_id },
         data: {
           punch_out: autoOutTime,
-          session_hours: sessionHours, // audit purpose only
-          auto_closed: true,           // 🔥 KEY
+          session_hours: sessionHours, 
+          auto_closed: true,          
           status: "CLOSED",
         },
       });

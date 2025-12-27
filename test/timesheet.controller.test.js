@@ -10,7 +10,6 @@ describe("Timesheet Controller API", () => {
 
   let empId = "EMP_TEST_001";
 
-  /* -------------------- PUNCH IN -------------------- */
   describe("POST /api/timesheet/punch-in/:emp_id", () => {
 
     it("should fail punch-in when external holiday API fails", async () => {
@@ -30,7 +29,7 @@ describe("Timesheet Controller API", () => {
     });
   });
 
-  /* -------------------- PUNCH OUT -------------------- */
+  /* PUNCH OUT  */
   describe("POST /api/timesheet/punch-out/:emp_id", () => {
 
     it("should fail punch-out if no active punch-in exists", async () => {
@@ -81,7 +80,6 @@ describe("Timesheet Controller API", () => {
     });
   });
 
-  /* -------------------- GET ALL -------------------- */
   describe("GET /api/timesheet", () => {
     it("should return all timesheets", async () => {
       const res = await chai.request(app).get("/api/timesheet");
@@ -91,7 +89,6 @@ describe("Timesheet Controller API", () => {
     });
   });
 
-  /* -------------------- AUTO PUNCH OUT -------------------- */
   describe("POST /api/timesheet/auto-punch-out", () => {
     it("should execute auto punch-out", async () => {
       const res = await chai
