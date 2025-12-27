@@ -1,6 +1,6 @@
-const { getTimesheetData } = require("../services/reportService");
-const { generateDetailedMonthlyPDF } = require("../utils/pdfGenerator");
-const { mockUsers, mockTasks } = require("../services/mockApis");
+import { getTimesheetData } from "../services/reportService.js";
+import { generateDetailedMonthlyPDF } from "../utils/pdfGenerator.js";
+import { mockUsers, mockTasks } from "../services/mockApis.js";
 
 const downloadMonthlyReport = async (req, res) => {
   try {
@@ -21,7 +21,6 @@ const downloadMonthlyReport = async (req, res) => {
     const userMap = new Map(mockUsers.map(u => [u.emp_id, u.emp_name]));
     const taskMap = new Map(mockTasks.map(t => [t.task_id, t.task_name]));
 
- 
     const enrichedRows = rows.map(r => ({
       ...r,
       emp_name: userMap.get(r.emp_id) || "Unknown Employee",
@@ -43,11 +42,10 @@ const downloadMonthlyReport = async (req, res) => {
       },
       res
     );
-
   } catch (err) {
     console.error("PDF ERROR:", err);
     res.status(500).json({ message: "Failed to generate report" });
   }
 };
 
-module.exports = { downloadMonthlyReport };
+export { downloadMonthlyReport };

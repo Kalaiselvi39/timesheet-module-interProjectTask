@@ -1,11 +1,13 @@
-require("./setup");
-const app = require("../src/app");
-const chai = require("chai");
-const expect = chai.expect;
+import "./setup.js"; // previously require("./setup")
+import app from "../src/app.js"; // previously require("../src/app")
+import chai from "chai";
+import chaiHttp from "chai-http";
+
+const { expect } = chai;
+chai.use(chaiHttp);
 
 describe("Admin Filter Timesheet (PDF)", () => {
 
- 
   it("should download PDF with no filters (all records)", async () => {
     const res = await chai
       .request(app)
@@ -116,7 +118,6 @@ describe("Admin Filter Timesheet (PDF)", () => {
     expect(res).to.have.status(200);
   });
 
-
   it("should download PDF filtered by employee + task + full date range", async () => {
     const res = await chai
       .request(app)
@@ -131,4 +132,5 @@ describe("Admin Filter Timesheet (PDF)", () => {
     expect(res).to.have.status(200);
     expect(res.headers["content-type"]).to.include("application/pdf");
   });
+
 });

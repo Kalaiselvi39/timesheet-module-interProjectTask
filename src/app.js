@@ -1,26 +1,41 @@
-const express = require("express");
-const cors = require("cors");
+import express from "express";
+import cors from "cors";
 
-const reportRoutes = require("./routes/reportRoutes");
-const adminReportRoutes = require("./routes/adminReportRoutes");
-const adminTimesheetRoutes = require("./routes/adminTimesheet"); // ✅ NEW
+import reportRoutes from "./routes/reportRoutes.js";
+import adminReportRoutes from "./routes/adminReportRoutes.js";
+import timesheetRoutes from "./controllers/timesheet/timesheet.routes.js";
 
 const app = express();
 
+/* ---------------- MIDDLEWARES ---------------- */
 app.use(cors());
 app.use(express.json());
 
-// Employee / General Reports
+/* ---------------- ROUTES ---------------- */
+
+// Employee / General Reports (Monthly PDF etc.)
 app.use("/api/reports", reportRoutes);
 
-// Admin PDF & Filter Reports
+// Admin Filter + Admin PDF Reports
 app.use("/api/admin", adminReportRoutes);
+// Timesheet CRUD
+app.use("/api/timesheet", timesheetRoutes);
 
-// Admin Monthly JSON Timesheet API
-app.use("/api/admin", adminTimesheetRoutes);
-
-app.get("/health", (req,    res) => {
+/* ---------------- HEALTH CHECK ---------------- */
+app.get("/health", (req, res) => {
   res.status(200).json({ status: "OK" });
 });
 
-module.exports = app;
+/* ---------------- ROOT ---------------- */
+app.get("/", (req, res) => {
+  res.json({
+    status: "Server Running",
+    modules: [
+      "/api/timesheet",
+      "/api/reports",
+      "/api/admin",
+    ],
+  });
+});
+
+export default app;

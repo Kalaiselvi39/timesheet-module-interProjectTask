@@ -1,4 +1,5 @@
-const { PrismaClient } = require("@prisma/client");
+import { PrismaClient } from "@prisma/client";
+
 const prisma = new PrismaClient();
 
 const getTimesheetData = async (empId, year, month) => {
@@ -25,6 +26,4 @@ const getTimesheetData = async (empId, year, month) => {
   }));
 };
 
-module.exports = {
-  getTimesheetData,
-};
+export { getTimesheetData };

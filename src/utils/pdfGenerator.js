@@ -1,4 +1,4 @@
-const PDFDocument = require("pdfkit");
+import PDFDocument from "pdfkit";
 
 const safeText = (v) => {
   if (v === null || v === undefined) return "-";
@@ -50,7 +50,7 @@ function generateDetailedMonthlyPDF(rows, meta, res) {
 
   doc.pipe(res);
 
-// Header
+  // Header
   doc.fontSize(18).text("Monthly Progress Report", { align: "center" });
   doc.moveDown(1);
 
@@ -61,7 +61,7 @@ function generateDetailedMonthlyPDF(rows, meta, res) {
   doc.text(`Total Hours : ${safeDecimal(meta.total_hours)}`);
   doc.moveDown(1.5);
 
-// Table header
+  // Table header
   const col = {
     date: 40,
     task: 110,
@@ -70,47 +70,44 @@ function generateDetailedMonthlyPDF(rows, meta, res) {
     hrs: 300,
     desc: 360,
   };
-const startY = doc.y;
+  const startY = doc.y;
 
-doc.font("Helvetica-Bold").fontSize(10);
-doc.text("Date", col.date, startY);
-doc.text("Task ID", col.task, startY);
-doc.text("In Time", col.in, startY);
-doc.text("Out Time", col.out, startY);
-doc.text("Worked Hrs", col.hrs, startY);
-doc.text("Description", col.desc, startY, { width: 190 });
+  doc.font("Helvetica-Bold").fontSize(10);
+  doc.text("Date", col.date, startY);
+  doc.text("Task ID", col.task, startY);
+  doc.text("In Time", col.in, startY);
+  doc.text("Out Time", col.out, startY);
+  doc.text("Worked Hrs", col.hrs, startY);
+  doc.text("Description", col.desc, startY, { width: 190 });
 
-doc.moveDown(1);
-doc.moveTo(40, doc.y).lineTo(555, doc.y).stroke();
-doc.moveDown(0.5);
+  doc.moveDown(1);
+  doc.moveTo(40, doc.y).lineTo(555, doc.y).stroke();
+  doc.moveDown(0.5);
 
-//Table rows
-doc.font("Helvetica").fontSize(9);
+  // Table rows
+  doc.font("Helvetica").fontSize(9);
 
-rows.forEach((r) => {
-  if (doc.y > 720) doc.addPage();
+  rows.forEach((r) => {
+    if (doc.y > 720) doc.addPage();
 
-  const rowY = doc.y;
-  const descText = safeText(r.description);
+    const rowY = doc.y;
+    const descText = safeText(r.description);
 
-  const descHeight = doc.heightOfString(descText, { width: 185 });
-  const rowHeight = Math.max(18, descHeight);
+    const descHeight = doc.heightOfString(descText, { width: 185 });
+    const rowHeight = Math.max(18, descHeight);
 
-  doc.text(formatDate(r.punch_date), col.date, rowY, { width: 60 });
-  doc.text(`T-${r.punch_id}`, col.task, rowY, { width: 50 });
-  doc.text(formatTime(r.punch_in), col.in, rowY, { width: 50 });
-  doc.text(formatTime(r.punch_out), col.out, rowY, { width: 50 });
-  doc.text(safeDecimal(r.session_hours), col.hrs, rowY, { width: 45 });
+    doc.text(formatDate(r.punch_date), col.date, rowY, { width: 60 });
+    doc.text(`T-${r.punch_id}`, col.task, rowY, { width: 50 });
+    doc.text(formatTime(r.punch_in), col.in, rowY, { width: 50 });
+    doc.text(formatTime(r.punch_out), col.out, rowY, { width: 50 });
+    doc.text(safeDecimal(r.session_hours), col.hrs, rowY, { width: 45 });
 
-  doc.text(descText, col.desc, rowY, {
-    width: 185,
-    align: "left",
+    doc.text(descText, col.desc, rowY, { width: 185, align: "left" });
+
+    doc.y = rowY + rowHeight + 6;
   });
 
-  doc.y = rowY + rowHeight + 6;
-});
-
-// Footer
+  // Footer
   doc.moveDown(1);
   doc.fontSize(9)
      .fillColor("gray")
@@ -122,6 +119,4 @@ rows.forEach((r) => {
   doc.end();
 }
 
-module.exports = { generateDetailedMonthlyPDF };
-
-
+export { generateDetailedMonthlyPDF };

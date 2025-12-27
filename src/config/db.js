@@ -1,11 +1,8 @@
-const { Pool } = require("pg");
+import pkg from "pg";
+const { Pool } = pkg;
 
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
+  connectionString: process.env.DATABASE_URL, // or your connection string
 });
 
-pool.on("connect", () => {
-  console.log("PostgreSQL connected");
-});
-
-module.exports = pool;
+export default pool;

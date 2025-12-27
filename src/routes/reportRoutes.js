@@ -1,14 +1,8 @@
-const express = require("express");
-const router = express.Router();
+import { Router } from "express";
+import { downloadMonthlyReport } from "../controllers/reportController.js";
 
-const {
-  downloadMonthlyReport,
-} = require("../controllers/reportController");
+const router = Router();
 
+router.get("/monthly/:empId/:year/:month", downloadMonthlyReport);
 
-router.get(
-  "/monthly/:empId/:year/:month",
-  downloadMonthlyReport
-);
-
-module.exports = router;
+export default router;

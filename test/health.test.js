@@ -1,6 +1,10 @@
-require("./setup");
-const app = require("../src/app");
-const chai = require("chai");
+import "./setup.js"; // previously require("./setup")
+import app from "../src/app.js"; // previously require("../src/app")
+import chai from "chai";
+import chaiHttp from "chai-http";
+
+const { expect } = chai;
+chai.use(chaiHttp);
 
 describe("Health Check", () => {
   it("should return API health status", async () => {
